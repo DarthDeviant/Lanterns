@@ -1,0 +1,8 @@
+Speech recognition runs locally using vosk-browser 0.0.8 by Ciaran O'Reilly
+(https://github.com/ccoreilly/vosk-browser) and the Vosk API by Alpha Cephei
+(https://github.com/alphacep/vosk-api). Both are available under Apache 2.0.
+The bundled US English model is vosk-model-small-en-us-0.15 from Alpha Cephei,
+Apache 2.0. Source https://alphacephei.com/vosk/models
+The browser archive was obtained from the vosk-browser model mirror at
+https://ccoreilly.github.io/vosk-browser/models/vosk-model-small-en-us-0.15.tar.gz
+See LICENSE.txt in this directory.
