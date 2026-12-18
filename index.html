@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#060b09" />
+    <title>Green Lantern Corps — Sector 2814</title>
+    <meta
+      name="description"
+      content="Wear a virtual power ring and forge twelve 3D constructs with your hands. Camera processing stays on your device."
+    />
+    <link rel="icon" href="./assets/mark.svg" />
+    <link rel="preload" as="image" href="./assets/sector.png" />
+    <link rel="preload" as="image" href="./assets/hero.png" />
+    <link rel="stylesheet" href="./style.css?v=13" />
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="cam" viewBox="0 0 24 24">
+        <path
+          d="M3.8 6.5h3.3L9 3.6h6l1.9 2.9h3.3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3.8a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"
+        />
+        <circle cx="12" cy="13" r="4.1" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path d="M6 4.9c0-.9 1-1.4 1.7-1l12 7.1c.7.4.7 1.6 0 2l-12 7.1c-.7.4-1.7-.1-1.7-1Z" />
+      </symbol>
+      <symbol id="zoom" viewBox="0 0 24 24">
+        <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" />
+      </symbol>
+      <symbol id="reduce" viewBox="0 0 24 24">
+        <path d="M3.5 9H9V3.5m6 0V9h5.5m0 6H15v5.5m-6 0V15H3.5" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24">
+        <path d="M11.8 3.8 6 8.5H2.5v7H6l5.8 4.7ZM16.5 9.5l5 5m0-5-5 5" />
+      </symbol>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M11.8 3.8 6 8.5H2.5v7H6l5.8 4.7ZM16 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13" />
+      </symbol>
+      <symbol id="help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.2" />
+        <path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.5c-1.1.7-1.7 1.1-1.7 2.2M12 16.5v.15" />
+      </symbol>
+      <symbol id="privacy" viewBox="0 0 24 24">
+        <path d="M12 2 3.8 5.5V11q0 7 8.2 11 8.2-4 8.2-11V5.5Z" />
+        <path d="m8.5 11.8 2.5 2.5 4.8-5" />
+      </symbol>
+      <symbol id="diamond" viewBox="0 0 24 24">
+        <path d="M12 1 20 12 12 23 4 12Z" />
+        <path d="m12 8 2.6 4-2.6 4-2.6-4Z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" /></symbol>
+      <symbol id="layers" viewBox="0 0 24 24">
+        <path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5" />
+      </symbol>
+      <symbol id="hand" viewBox="0 0 24 24">
+        <path
+          d="M7.7 13V5.4a1.63 1.63 0 0 1 3.26 0v5.4-7.2a1.63 1.63 0 1 1 3.26 0v7.2-6a1.63 1.63 0 1 1 3.26 0v6.6-4a1.63 1.63 0 1 1 3.26 0v7c0 4.6-3 7.6-7.5 7.6-3.6 0-5.6-1.4-7.2-4.2L2.7 12a1.8 1.8 0 0 1 3-2Z"
+        />
+      </symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+      <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol>
+    </svg>
+    <div class="shell">
+      <header>
+        <div class="brand">
+          <img src="./assets/mark.svg" width="40" height="40" alt="" />Green Lantern
+        </div>
+        <div class="sector">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3q-8 9 0 18 8-9 0-18Z" /></svg
+          >Sector 2814
+        </div>
+        <div class="rings" role="group" aria-label="Select power ring">
+          <button id="emerald" aria-pressed="true">
+            <img src="./assets/hero.png" alt="" />Hal Jordan
+          </button>
+          <button id="gardner" aria-pressed="false">
+            <img src="./assets/guy-hero.webp?v=13" alt="" />Guy Gardner
+          </button>
+          <button id="legacy" aria-pressed="false" title="Hal Jordan (2011)">
+            <img src="./assets/legacy-hero.webp" alt="" />2011
+          </button>
+        </div>
+        <div class="tools">
+          <button id="inspect" class="round" aria-label="View ring in 3D" title="View ring in 3D">
+            <svg viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7Zm0 20V12l9-5M3 7l9 5" /></svg
+            ><span>3D model</span>
+          </button>
+
+          <button
+            class="round"
+            id="audio"
+            title="Enable sound"
+            aria-label="Enable sound"
+            aria-pressed="false"
+          >
+            <svg><use href="#mute" /></svg>
+          </button>
+          <button class="round" id="about" title="How it works" aria-label="How it works">
+            <svg><use href="#help" /></svg>
+          </button>
+          <button id="expand" class="round" title="Enter fullscreen" aria-label="Enter fullscreen">
+            <svg><use href="#zoom" /></svg>
+          </button>
+        </div>
+      </header>
+      <main>
+        <section class="stage" aria-label="Ring viewer" data-mode="idle">
+          <div class="landscape"></div>
+          <video muted autoplay playsinline hidden aria-label="Mirrored camera feed"></video>
+          <canvas aria-hidden="true"></canvas>
+          <canvas id="feed" hidden aria-label="Mirrored camera feed"></canvas>
+          <button
+            id="ring-hit"
+            tabindex="-1"
+            aria-label="Inspect the ring"
+            title="Inspect the ring"
+          ></button>
+          <div class="hud">
+            <span class="status small"
+              ><i class="dot"></i><span id="state" role="status">Camera off</span
+              ><span id="stage-charge" aria-label="Ring charge">100%</span></span
+            >
+            <button id="fit" hidden aria-expanded="false" aria-controls="settings">Ring fit</button>
+          </div>
+          <div id="settings" hidden>
+            <label
+              >Finger
+              <select id="finger">
+                <option value="5">Index</option>
+                <option value="9" selected>Middle</option>
+                <option value="13">Ring</option>
+                <option value="17">Little</option>
+              </select></label
+            >
+            <label
+              >Size <input id="size" type="range" min="65" max="145" value="100" /><span id="sval"></span
+            ></label>
+            <label
+              >Position <input id="position" type="range" min="18" max="80" value="47" /><span
+                id="pval"
+              ></span
+            ></label>
+            <div><button id="restore">Reset</button><button id="done">Done</button></div>
+          </div>
+          <div class="intro">
+            <h1>In The brightest day</h1>
+            <p id="pitch">Raise your hand to wear the ring. Close your fist to summon a construct.</p>
+            <div class="actions">
+              <button class="pill primary" id="start">
+                <svg><use href="#cam" /></svg><span>Activate ring</span>
+              </button>
+              <button class="pill" id="demo">
+                <svg><use href="#play" /></svg>Try demo
+              </button>
+            </div>
+          </div>
+          <button hidden id="depleted" class="go-charge">
+            <img src="./assets/mark.svg" width="30" height="30" alt="" />
+            <span><strong>Ring charge depleted</strong>Charge rings ↓</span>
+          </button>
+          <div class="live" hidden>
+            <div id="voice" hidden>
+              <button
+                id="microphone"
+                aria-pressed="false"
+                title="Enable microphone for local voice amplification"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="2" width="6" height="13" rx="3" />
+                  <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" />
+                </svg>
+                <span>Enable mic</span>
+              </button>
+              <label for="volume">Level</label
+              ><input
+                type="range"
+                id="volume"
+                min="0"
+                max="100"
+                value="35"
+                aria-label="Megaphone volume"
+              />
+            </div>
+            <button id="dismiss" hidden>Dismiss</button>
+            <span class="hint" role="status"></span>
+            <div class="actions">
+              <button id="previous" class="round" aria-label="Previous construct">
+                <svg><use href="#right" /></svg>
+              </button>
+              <button id="exit" class="pill">
+                <svg><use href="#x" /></svg><span>Exit demo</span>
+              </button>
+              <button id="next" class="round" aria-label="Next construct">
+                <svg><use href="#right" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="modelbar" hidden>
+            <span class="hint" id="model-hint">Drag to rotate</span>
+            <div class="actions">
+              <button id="less" class="round" aria-label="Zoom out">−</button>
+              <button id="more" class="round" aria-label="Zoom in">+</button>
+              <button id="reset" class="round" title="Front view" aria-label="Front view">
+                <svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7" /></svg>
+              </button>
+              <a class="pill" href="./assets/Emerald.glb" download="Hal-Jordan.glb">Save GLB</a>
+              <button id="return" class="pill">Done</button>
+            </div>
+          </div>
+        </section>
+        <aside aria-label="Power ring controls">
+          <div class="selector">
+            <h2>Constructs</h2>
+            <button role="switch" id="toggle" aria-label="Constructs" aria-checked="true">
+              <span class="switch"></span>
+            </button>
+          </div>
+          <div class="choices" role="group" aria-label="Choose your construct"></div>
+          <div class="menu-links">
+            <button id="guide">
+              <svg><use href="#hand" /></svg>Gesture guide<svg class="arrow"><use href="#right" /></svg>
+            </button>
+            <button class="go-charge" id="charge-link">
+              <svg viewBox="0 0 24 24"><path d="M13.8 2 4 14h7l-1 8 10-13h-7z" /></svg> Charge rings
+              <svg class="arrow"><use href="#right" /></svg>
+            </button>
+          </div>
+        </aside>
+      </main>
+      <section id="station" aria-labelledby="station-title">
+        <div class="station-title">
+          <h2 id="station-title">Charge rings</h2>
+          <button id="back-to-ring">Back to ring ↑</button>
+        </div>
+        <div class="bay">
+          <div
+            id="charger"
+            role="slider"
+            tabindex="0"
+            aria-label="Slide ring to lantern"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-describedby="dock-tip"
+          >
+            <div class="fallback"><img src="./assets/hero.png" alt="" /></div>
+            <canvas id="battery-view" hidden aria-hidden="true"></canvas>
+            <div class="bloom"></div>
+            <div id="lens-light" aria-hidden="true"></div>
+            <span class="slide-path" aria-hidden="true"
+              ><svg><use href="#right" /></svg><svg><use href="#right" /></svg
+              ><svg><use href="#right" /></svg
+            ></span>
+            <span class="status small"
+              ><i class="dot"></i><span id="wearer">Hal Jordan</span>
+              <strong id="dock-meter">100%</strong></span
+            >
+          </div>
+          <div class="dock-caption">
+            <span id="dock-tip" role="status">Slide the ring right to connect</span
+            ><button id="undock" hidden>Disconnect</button>
+          </div>
+        </div>
+        <section id="oath" aria-label="Green Lantern oath">
+          <div class="eyebrow">The oath</div>
+          <blockquote></blockquote>
+          <div class="listening">
+            <span id="oath-note" role="status">Connect the ring, then speak the oath.</span>
+            <button id="recite" hidden aria-pressed="false">Start oath</button>
+          </div>
+        </section>
+      </section>
+      <footer>
+        <span class="telemetry"><i class="dot"></i><span id="camera-label">Camera off</span></span>
+        <div class="meter">
+          <span>Ring charge</span>
+          <div id="bar"><div></div></div>
+          <output>100%</output>
+        </div>
+        <span class="privacy"
+          ><svg><use href="#privacy" /></svg>Video and audio stay on this device</span
+        >
+      </footer>
+    </div>
+    <dialog aria-labelledby="title">
+      <button aria-label="Close" class="round" id="close">
+        <svg><use href="#x" /></svg>
+      </button>
+      <div class="small eyebrow"><img src="assets/mark.svg" alt="" width="24" />Green Lantern</div>
+      <h2 id="title"></h2>
+      <div id="details"></div>
+      <button class="pill primary" id="ok">Got it</button>
+    </dialog>
+    <script type="module" src="./app.js?v=13"></script>
+  </body>
+</html>
