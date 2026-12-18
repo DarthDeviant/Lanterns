@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Build Emerald.glb</title></head>
+<body>
+<h1>Build Emerald.glb</h1>
+<p id="state">Generating geometry, finishes and textures…</p>
+<a hidden id="save" download="Emerald.glb">Download Emerald.glb</a>
+<script type="importmap">
+{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}
+</script>
+<script type="module">
+  import './model.js';
+  const save = document.getElementById('save');
+  save.href='data:model/gltf-binary;base64,'+await window.ready;
+  save.hidden=false;
+  document.getElementById('state').textContent='Model ready.';
+</script>
+</body>
+</html>
