@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Green Lantern • Model study</title>
+    <style>
+      @font-face {
+        font-family: Exo;
+        src: url(../assets/exo.woff2);
+        font-style: italic;
+      }
+      @font-face {
+        font-family: Manrope;
+        src: url(../assets/manrope.woff2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #060b0a;
+        color: #eefbf3;
+        font:
+          600 14px Manrope,
+          sans-serif;
+      }
+      main {
+        max-width: 1070px;
+        margin: auto;
+        width: 91%;
+        padding: 4vh 0;
+      }
+      header,
+      footer,
+      nav,
+      article,
+      button,
+      a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      h1 {
+        font:
+          italic 850 clamp(18px, 2.1vw, 30px) Exo,
+          sans-serif;
+        text-transform: uppercase;
+        margin: 0;
+        letter-spacing: -0.04em;
+      }
+      nav {
+        gap: 5px;
+      }
+      a,
+      button {
+        background: none;
+        border: 1px solid #375045;
+        padding: 11px 15px;
+        color: #dcf7e6;
+        font: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        justify-content: center;
+        border-radius: 4px;
+      }
+      button:hover {
+        border-color: #67fc9c;
+      }
+      button[aria-pressed='true'] {
+        background: #163c26;
+        color: #68fe87;
+        border-color: #56fc81;
+      }
+      a {
+        background: #68fe87;
+        color: #051809;
+      }
+      section {
+        position: relative;
+        margin: 24px 0 16px;
+        border-block: 1px solid #325343;
+        height: clamp(340px, 68svh, 740px);
+        background: radial-gradient(ellipse at 50% 48%, #214639, #0d211b 36%, #060b0a 70%);
+        display: grid;
+        place-items: center;
+      }
+      canvas {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        touch-action: none;
+        inset: 0;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      #status {
+        color: #93fccc;
+      }
+      footer {
+        color: #a7bfaf;
+      }
+      @media (max-width: 760px) {
+        nav {
+          width: 100%;
+        }
+        button,
+        a {
+          padding: 10px 6px;
+          font-size: 12px;
+          flex-grow: 1;
+        }
+        section {
+          height: 55svh;
+        }
+        footer article {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <article>
+          <img src="../assets/mark.svg" width="36" alt="" />
+          <h1>Model study</h1>
+        </article>
+        <nav><button>Guy’s lantern</button><button>2011 lantern</button><button>2011 ring</button></nav>
+      </header>
+      <section>
+        <span id="status" role="status">Loading…</span
+        ><canvas tabindex="0" aria-label="3D model. Drag or use arrow keys to rotate"></canvas>
+      </section>
+      <footer>
+        Drag to rotate · Scroll to zoom
+        <article>
+          <button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button
+          ><button id="reset">Reset</button><a download>Download GLB ↓</a>
+        </article>
+      </footer>
+    </main>
+    <script type="module" src="preview.js?v=13"></script>
+  </body>
+</html>
